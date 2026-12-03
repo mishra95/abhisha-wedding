@@ -1722,19 +1722,11 @@
       <i class="fa-solid fa-chevron-right"></i>
     </button>
 
-    <div class="max-w-4xl text-center relative z-40 w-full px-4">
-	  <img id="modalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full view" class="max-h-[75vh] max-w-full mx-auto rounded-2xl shadow-2xl border border-royal-gold/30 transition-opacity duration-200">
+    <div onclick="if(event.target === this) closePhotoModal(true)" class="max-w-4xl text-center relative z-40 w-full px-4">
+      <img id="modalImg" onclick="togglePhotoZoom(event)" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full view" class="max-h-[75vh] max-w-full mx-auto rounded-2xl shadow-2xl border border-royal-gold/30 transition-all duration-300 cursor-zoom-in">
       <h5 id="modalTitle" class="mt-4 font-serif text-2xl font-bold text-royal-goldlight">Photo Preview</h5>
       <p id="modalQuote" class="mt-1 text-sm italic text-stone-300 max-w-xl mx-auto"></p>
     </div>
-	<div onclick="if(event.target === this) closePhotoModal(true)" class="max-w-4xl text-center relative z-40 w-full px-4">
-		<div id="photoZoomWrap" class="overflow-auto max-h-[75vh] rounded-2xl mx-auto flex items-center justify-center">
-			<img id="modalImg" onclick="togglePhotoZoom(event)" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full view" class="max-h-[75vh] max-w-full mx-auto rounded-2xl shadow-2xl border border-royal-gold/30 transition-all duration-300 cursor-zoom-in">
-		</div>
-		<h5 id="modalTitle" class="mt-4 font-serif text-2xl font-bold text-royal-goldlight">Photo Preview</h5>
-		<p id="modalQuote" class="mt-1 text-sm italic text-stone-300 max-w-xl mx-auto"></p>
-		<p id="photoZoomHint" class="mt-2 text-[10px] uppercase tracking-widest text-royal-gold/70"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Tap photo to zoom</p>
-	</div>
   </div>
 
   <!-- Share / QR Modal -->
