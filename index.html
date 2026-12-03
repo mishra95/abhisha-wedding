@@ -229,15 +229,15 @@
   <canvas id="petalCanvas"></canvas>
 
   <!-- Floating Controls -->
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-    <button id="installAppBtn" class="hidden w-12 h-12 rounded-full bg-royal-cardinal/95 backdrop-blur-xl text-royal-goldlight shadow-xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
-      <i class="fa-solid fa-download text-lg"></i>
+  <div class="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2.5 sm:gap-3">
+    <button id="installAppBtn" aria-label="Install App" class="hidden w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-royal-cardinal/95 backdrop-blur-xl text-royal-goldlight shadow-xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
+      <i class="fa-solid fa-download text-base sm:text-lg"></i>
     </button>
-    <button onclick="openShareModal()" class="w-12 h-12 rounded-full bg-white/90 backdrop-blur-xl text-royal-cardinal shadow-xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
-      <i class="fa-solid fa-qrcode text-lg"></i>
+    <button onclick="openShareModal()" aria-label="Share QR Code" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-xl text-royal-cardinal shadow-xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
+      <i class="fa-solid fa-qrcode text-base sm:text-lg"></i>
     </button>
-    <button id="musicToggleBtn" onclick="toggleAudio()" class="w-12 h-12 rounded-full bg-royal-velvet/95 backdrop-blur-xl text-royal-goldlight shadow-2xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
-      <i id="audioIcon" class="fa-solid fa-music text-lg"></i>
+    <button id="musicToggleBtn" onclick="toggleAudio()" aria-label="Toggle Background Music" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-royal-velvet/95 backdrop-blur-xl text-royal-goldlight shadow-2xl flex items-center justify-center border border-royal-gold/40 hover:scale-110 transition-transform duration-300">
+      <i id="audioIcon" class="fa-solid fa-music text-base sm:text-lg"></i>
     </button>
   </div>
 
@@ -1989,32 +1989,87 @@
     }
 
     let isPhotoZoomed = false;
+    let panX = 0, panY = 0;
+    let isDraggingPhoto = false, dragMoved = false;
+    let panStartX = 0, panStartY = 0;
 
     function resetPhotoZoom() {
       isPhotoZoomed = false;
+      panX = 0;
+      panY = 0;
+      isDraggingPhoto = false;
+      dragMoved = false;
       const img = document.getElementById('modalImg');
       if (img) {
+        img.style.transition = '';
         img.style.transform = '';
         img.style.transformOrigin = 'center center';
-        img.classList.remove('cursor-zoom-out');
+        img.style.touchAction = '';
+        img.classList.remove('cursor-zoom-out', 'cursor-grabbing');
         img.classList.add('cursor-zoom-in');
       }
     }
 
     function togglePhotoZoom(e) {
       if (e) e.stopPropagation();
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
       const img = document.getElementById('modalImg');
       if (!img) return;
       isPhotoZoomed = !isPhotoZoomed;
       if (isPhotoZoomed) {
-        img.style.transform = 'scale(1.85)';
+        panX = 0;
+        panY = 0;
+        img.style.transform = 'translate(0px, 0px) scale(1.85)';
         img.style.transformOrigin = 'center center';
+        img.style.touchAction = 'none';
         img.classList.remove('cursor-zoom-in');
         img.classList.add('cursor-zoom-out');
       } else {
         resetPhotoZoom();
       }
     }
+
+    (function initPhotoPan() {
+      const img = document.getElementById('modalImg');
+      if (!img) return;
+      img.draggable = false;
+
+      img.addEventListener('pointerdown', (e) => {
+        if (!isPhotoZoomed) return;
+        isDraggingPhoto = true;
+        dragMoved = false;
+        panStartX = e.clientX - panX;
+        panStartY = e.clientY - panY;
+        img.style.transition = 'none';
+        img.setPointerCapture(e.pointerId);
+      });
+
+      img.addEventListener('pointermove', (e) => {
+        if (!isDraggingPhoto || !isPhotoZoomed) return;
+        const nextX = e.clientX - panStartX;
+        const nextY = e.clientY - panStartY;
+        if (Math.abs(nextX - panX) > 4 || Math.abs(nextY - panY) > 4) {
+          dragMoved = true;
+        }
+        const maxX = img.offsetWidth * 0.45;
+        const maxY = img.offsetHeight * 0.45;
+        panX = Math.max(-maxX, Math.min(maxX, nextX));
+        panY = Math.max(-maxY, Math.min(maxY, nextY));
+        img.style.transform = `translate(${panX}px, ${panY}px) scale(1.85)`;
+      });
+
+      const stopDrag = () => {
+        if (!isDraggingPhoto) return;
+        isDraggingPhoto = false;
+        img.style.transition = '';
+      };
+
+      img.addEventListener('pointerup', stopDrag);
+      img.addEventListener('pointercancel', stopDrag);
+    })();
 
     function closeAllModals(goBack = true) {
       const wasOpen = isModalOpen;
@@ -2193,7 +2248,7 @@
         creatorFrame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&controls=1&rel=0`;
       } else {
         creatorFrame.classList.add('hidden');
-        creatorFrame.src = "";
+        creatorFrame.src = "about:blank";
         visitorWrap.classList.remove('hidden');
         controlsBar.classList.remove('hidden');
 
@@ -2637,14 +2692,28 @@
     }
 
     function copyCurrentLink() {
-      navigator.clipboard.writeText(window.location.href);
-      alert('Link copied to clipboard!');
-      closeShareModal();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href)
+          .then(() => {
+            alert('Link copied to clipboard!');
+            closeShareModal();
+          })
+          .catch(() => {
+            prompt('Copy this link:', window.location.href);
+          });
+      } else {
+        prompt('Copy this link:', window.location.href);
+      }
     }
 
     function shareLink() {
       if (navigator.share) {
-        navigator.share({ title: 'Abhisek & Barsha Wedding', url: window.location.href });
+        navigator.share({ title: 'Abhisek & Barsha Wedding', url: window.location.href })
+          .catch((err) => {
+            if (err && err.name !== 'AbortError') {
+              openShareModal();
+            }
+          });
       } else {
         openShareModal();
       }
@@ -2763,7 +2832,7 @@
     }
 
     // App Installation Logic
-    let deferredPrompt;
+    let deferredPrompt = null;
     const installAppBtn = document.getElementById('installAppBtn');
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -2771,26 +2840,27 @@
 
     if (isIOS && !isStandalone) {
       installAppBtn.classList.remove('hidden');
-      installAppBtn.addEventListener('click', () => {
-        alert("To install this app on your iPhone:\n\n1. Tap the Share button at the bottom of your screen.\n2. Scroll down and tap 'Add to Home Screen'.");
-      });
     }
+
+    installAppBtn.addEventListener('click', async () => {
+      if (isIOS && !isStandalone) {
+        alert("To install this app on your iPhone:\n\n1. Tap the Share button at the bottom of your screen.\n2. Scroll down and tap 'Add to Home Screen'.");
+        return;
+      }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installAppBtn.classList.add('hidden');
+        }
+        deferredPrompt = null;
+      }
+    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
       installAppBtn.classList.remove('hidden');
-
-      installAppBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          if (outcome === 'accepted') {
-            installAppBtn.classList.add('hidden');
-          }
-          deferredPrompt = null;
-        }
-      });
     });
 
     window.addEventListener('appinstalled', () => {
