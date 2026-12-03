@@ -3002,17 +3002,41 @@
         return `<strong>Sala Bidha</strong> is a lighthearted Odia ritual where the brother-in-law's gentle tap symbolizes affectionate family bonds and sweet camaraderie. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
       }
       if (q.includes('hastaganthi')) {
-        return `<strong>Hastaganthi</strong> is the spiritual intertwining of Abhisek & Barsha's hands, draped in ceremonial cloth and blessed by Vedic hymns.`;
+        return `<strong>Hastaganthi</strong> is the spiritual intertwining of Abhisek & Barsha's hands, draped in ceremonial cloth and blessed by Vedic hymns. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
       }
       if (q.includes('saptapadi')) {
-        return `<strong>Saptapadi</strong> represents the seven sacred steps around the holy fire (Agni), each a lifelong vow of friendship and devotion.`;
+        return `<strong>Saptapadi</strong> represents the seven sacred steps around the holy fire (Agni), each a lifelong vow of friendship and devotion. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
       }
       if (q.includes('gruhaprabesa')) {
-        return `<strong>Gruhaprabesa</strong> marks the bride's auspicious first steps into her new home, gently overturning a rice pot to usher in prosperity.`;
+        return `<strong>Gruhaprabesa</strong> marks the bride's auspicious first steps into her new home, gently overturning a rice pot to usher in prosperity. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
       }
       if (q.includes('baran') || q.includes('aarti')) {
-        return `<strong>Baran & Aarti</strong> is the royal welcome for the groom, illuminated by the sacred Aarti flame at the threshold of a new life.`;
+        return `<strong>Baran & Aarti</strong> is the royal welcome for the groom, illuminated by the sacred Aarti flame at the threshold of a new life. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
       }
+
+      // Weddings, Dates & Venues (including Odia/Hindi phrasing)
+      if (q.includes('baha') || q.includes('shaadi') || q.includes('wedding') || q.includes('kebe') || q.includes('kab') || q.includes('date') || q.includes('venue') || q.includes('kouthi') || q.includes('kahan')) {
+        return `<strong>Abhisek & Barsha's Wedding:</strong> Wed, 22 Jan 2025 at <em>OTDC Panthanivas, Gopalpur, Odisha</em>. <br><button onclick="conciergeJump('events')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">See All Ceremonies →</button>`;
+      }
+
+      // Videos & Teasers
+      if (q.includes('teaser') || q.includes('teser') || q.includes('video') || q.includes('cinema') || q.includes('watch') || q.includes('play')) {
+        return `Play our <strong>4K Wedding Teaser</strong> or browse all films in the <strong>Cinema Hub</strong>. <br><button onclick="toggleConcierge(); launchCinema('Teaser of Wedding', 'A tiny glimpse of the biggest day of our lives, wrapped in ocean breeze and love.', 'qY6Kui1D4qk')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Wedding Teaser</button>`;
+      }
+
+      // Haldi & Albums
+      if (q.includes('haldi')) {
+        return `<strong>Haldi & Mehendi:</strong> Mon, 20 Jan 2025 at 10:00 AM • <em>Home - Bidanasi, Katak</em>. <br><button onclick="conciergeJump('gallery', 'haldi')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open HALDI Album →</button>`;
+      }
+
+      // Uploads & Sharing
+      if (q.includes('upload') || q.includes('share') || q.includes('contribute')) {
+        return `Have photos or videos to share? <br><button onclick="toggleConcierge(); openUploadPopup();" class="mt-2 px-3 py-1 rounded-full bg-royal-gold text-royal-deepmaroon text-[10px] font-bold uppercase tracking-wider">Open Upload Portal →</button>`;
+      }
+
+      // Fallback
+      return `I can help with <strong>ceremony dates & venues</strong>, <strong>Odia traditions</strong> (like Sala Bidha or Saptapadi), <strong>photo albums</strong>, or <strong>4K videos</strong>. Try tapping one of the quick buttons below!`;
+    }
 
       // Specific Videos / Teasers
       if (q.includes('teaser') || q.includes('video') || q.includes('cinema') || q.includes('watch')) {
