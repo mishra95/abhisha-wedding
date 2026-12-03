@@ -2887,6 +2887,16 @@
       }
     };
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+      const controller = new AbortController();
+      const timerId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timerId);
+      }
+    }
+
     async function sparkBlessingWish() {
       const btn = document.getElementById('sparkWishBtn');
       const msgBox = document.getElementById('bMsg');
@@ -2904,29 +2914,32 @@
         (nameVal ? ` Sender name: ${nameVal}.` : '');
 
       try {
-        const res = await fetch(CONCIERGE_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ message: composePrompt })
-        });
+        const res = await fetchWithTimeout(
+          CONCIERGE_API_URL,
+          {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ message: composePrompt })
+          },
+          6000
+        );
         const data = await res.json();
         if (data && data.reply && !data.reply.toLowerCase().includes("i can help with ceremony dates")) {
           msgBox.value = String(data.reply).trim();
           msgBox.focus();
-          btn.disabled = false;
-          btn.innerHTML = originalHtml;
           return;
         }
       } catch (err) {
         // Fall back smoothly to the matching language + tone quote
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
       }
 
       const langPool = LOCAL_WISH_TEMPLATES[langVal] || LOCAL_WISH_TEMPLATES.English;
       const picked = langPool[toneVal] || langPool.Heartfelt;
       msgBox.value = picked;
       msgBox.focus();
-      btn.disabled = false;
-      btn.innerHTML = originalHtml;
     }
 
     function postBlessing(e) {
@@ -3055,6 +3068,8 @@
     })();
 	
 	// --- ASK ABHISHA CONCIERGE ---
+    let isConciergeSending = false;
+
     function toggleConcierge() {
       const panel = document.getElementById('conciergePanel');
       if (!panel) return;
@@ -3075,7 +3090,7 @@
         : 'mr-auto max-w-[90%] bg-white border border-royal-gold/30 text-royal-charcoal rounded-2xl rounded-tl-sm p-3 shadow-sm leading-relaxed';
       div.innerHTML = html;
       box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
+      box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     }
 
     function conciergeJump(sectionId, albumCat = null) {
@@ -3089,7 +3104,7 @@
     }
 
     function getConciergeReply(query) {
-      const q = query.toLowerCase();
+      const q = String(query || '').toLowerCase();
 
       // Odia Traditions
       if (q.includes('sala bidha')) {
@@ -3109,12 +3124,21 @@
       }
 
       // Specific Videos / Teasers
-      if (q.includes('teaser') || q.includes('teser') || q.includes('video') || q.includes('cinema') || q.includes('watch') || q.includes('play')) {
-        if (q.includes('wedding')) {
+      if (q.includes('teaser') || q.includes('teser') || q.includes('video') || q.includes('vedio') || q.includes('vdo') || q.includes('cinema') || q.includes('watch') || q.includes('play')) {
+        if (q.includes('wedding') || q.includes('baha') || q.includes('shaadi')) {
           return `Launching the <strong>4K Wedding Teaser</strong> for you! <br><button onclick="toggleConcierge(); launchCinema('Teaser of Wedding', 'A tiny glimpse of the biggest day of our lives, wrapped in ocean breeze and love.', 'qY6Kui1D4qk')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Wedding Teaser</button>`;
         }
         if (q.includes('pre') || q.includes('prewedding')) {
           return `Our <strong>Pre-Wedding Official Film & Teaser</strong> are ready in 4K! <br><button onclick="conciergeJump('cinema'); filterCinema('prewedding');" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open Pre-Wedding Videos →</button>`;
+        }
+        if (q.includes('haldi')) {
+          return `Watch the <strong>Haldi Teaser</strong> or full film in the Cinema Hub! <br><button onclick="toggleConcierge(); launchCinema('Teaser of Haldi Ceremony', 'A vibrant preview drenched in golden hues, laughter, and endless joy.', 'cZhRo88twQk')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Haldi Teaser</button>`;
+        }
+        if (q.includes('mehendi')) {
+          return `Watch the <strong>Mehendi Teaser</strong> or full film in the Cinema Hub! <br><button onclick="toggleConcierge(); launchCinema('Teaser of Mehendi', 'A colourful glimpse of intricate henna patterns, music, and dancing.', 'Ydy6bL0fdkc')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Mehendi Teaser</button>`;
+        }
+        if (q.includes('anniversary')) {
+          return `Watch the <strong>1st Anniversary Teaser</strong> in the Cinema Hub! <br><button onclick="toggleConcierge(); launchCinema('Teaser of 1st Anniversary', 'A special look back at 365 days of love, laughter, and togetherness.', 'QlLEPD1PN68')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Anniversary Teaser</button>`;
         }
         return `Explore all our 4K teasers and ceremony films in the <strong>Cinema Hub</strong>. <br><button onclick="conciergeJump('cinema')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Go to Cinema Hub →</button>`;
       }
@@ -3139,11 +3163,20 @@
       if (q.includes('ring')) {
         return `<strong>Ring Ceremony:</strong> Wed, 18 Dec 2024 at 12:00 PM &bull; <em>Hotel 7 Saat, Infocity</em>.`;
       }
+      if (q.includes('bardhara')) {
+        return `Explore our <strong>Bardhara Ceremony</strong> moments and 4K film! <br><button onclick="conciergeJump('gallery', 'bardhara')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open Bardhara Album →</button>`;
+      }
+      if (q.includes('pala')) {
+        return `Explore our <strong>Pala Ceremony</strong> moments and 4K film! <br><button onclick="conciergeJump('gallery', 'pala')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open Pala Album →</button>`;
+      }
       if (q.includes('haldi') || q.includes('mehendi')) {
         return `<strong>Haldi & Mehendi:</strong> Mon, 20 Jan 2025 at 10:00 AM &bull; <em>Home - Bidanasi, Katak</em>.`;
       }
       if (q.includes('reception')) {
         return `<strong>Reception Ceremony:</strong> Wed, 29 Jan 2025 at 7:00 PM &bull; <em>JBS Garden, Tulsipur</em>.`;
+      }
+      if (q.includes('anniversary')) {
+        return `<strong>1st Anniversary:</strong> Sun, 1 Mar 2026 at 12:00 PM &bull; <em>Hotel 7 Saat, Infocity</em>. <br><button onclick="conciergeJump('anniversary')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View Our Story →</button>`;
       }
       if (q.includes('baraat') || q.includes('route') || q.includes('path')) {
         return `The <strong>Baraat Road Journey</strong> went from <em>Mishra Bhawan (Bidanasi, Katak)</em> → <em>Hotel Aditya Inn (Buxipalli)</em> → <em>OTDC Panthanivas, Gopalpur</em>. <br><button onclick="conciergeJump('journey')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View Route →</button>`;
@@ -3195,6 +3228,12 @@
     }
 
     async function sendToConcierge(text) {
+      if (isConciergeSending) return;
+      isConciergeSending = true;
+
+      const submitBtn = document.querySelector('#conciergePanel form button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
       appendConciergeMsg(escapeHtml(text), true);
 
       const box = document.getElementById('conciergeMessages');
@@ -3202,14 +3241,18 @@
       typingDiv.className = 'mr-auto bg-white border border-royal-gold/30 text-stone-400 rounded-2xl rounded-tl-sm px-3 py-2 text-[11px] italic shadow-sm';
       typingDiv.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles fa-spin text-royal-gold mr-1"></i> Thinking...';
       box.appendChild(typingDiv);
-      box.scrollTop = box.scrollHeight;
+      box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
 
       try {
-        const res = await fetch(CONCIERGE_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ message: text })
-        });
+        const res = await fetchWithTimeout(
+          CONCIERGE_API_URL,
+          {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ message: text })
+          },
+          6000
+        );
         const data = await res.json();
         typingDiv.remove();
 
@@ -3221,13 +3264,17 @@
         }
       } catch (err) {
         typingDiv.remove();
-        // Automatic instant fallback if offline or API busy
+        // Automatic instant fallback if offline, timed out, or API busy
         appendConciergeMsg(getConciergeReply(text), false);
+      } finally {
+        isConciergeSending = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
     }
 
     function handleConciergeSubmit(e) {
       e.preventDefault();
+      if (isConciergeSending) return;
       const input = document.getElementById('conciergeInput');
       const text = input.value.trim();
       if (!text) return;
@@ -3236,6 +3283,7 @@
     }
 
     function askConciergeQuick(question) {
+      if (isConciergeSending) return;
       sendToConcierge(question);
     }
 	
