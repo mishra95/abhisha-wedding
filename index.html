@@ -110,6 +110,14 @@
       background-position: center;
       filter: saturate(1.2) brightness(0.5);
     }
+    @media (max-width: 768px) {
+      .hero-cinematic-bg {
+        background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=75');
+      }
+      .baraat-cinematic-bg {
+        background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75');
+      }
+    }
     .baraat-vignette-overlay {
       position: absolute;
       inset: 0;
@@ -222,7 +230,8 @@
     .gallery-item {
       will-change: transform;
     }
-  </style>
+	
+	</style>
 </head>
 
 <body id="top" class="bg-royal-cream text-royal-charcoal font-sans antialiased selection:bg-royal-gold selection:text-royal-deepmaroon relative">
@@ -2868,6 +2877,39 @@
       installAppBtn.classList.add('hidden');
       deferredPrompt = null;
     });
+	
+	// Active Navbar Scroll-Spy
+    (function initScrollSpy() {
+      const sectionIds = ['events', 'journey', 'culture', 'gallery', 'cinema', 'anniversary', 'blessings'];
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+      const setActiveLink = (activeId) => {
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('href') === `#${activeId}`;
+          if (isMatch) {
+            link.classList.add('text-white', 'underline', 'underline-offset-8', 'decoration-royal-gold', 'decoration-2');
+            link.classList.remove('text-royal-goldlight');
+          } else {
+            link.classList.remove('text-white', 'underline', 'underline-offset-8', 'decoration-royal-gold', 'decoration-2');
+            link.classList.add('text-royal-goldlight');
+          }
+        });
+      };
+
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) spyObserver.observe(el);
+      });
+    })();
+	
   </script>
 </body>
 </html>
