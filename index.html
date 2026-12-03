@@ -1612,12 +1612,12 @@
                   <option value="English">English</option>
                   <option value="Odia">Odia</option>
                   <option value="Hindi">Hindi</option>
-                  <option value="Hinglish">Hinglish</option>
+				  <option value="Hinglish">Hinglish</option>
                 </select>
                 <select id="wishTone" aria-label="Blessing Tone" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/35 text-[11px] text-royal-charcoal focus:outline-none focus:border-royal-cardinal">
-                  <option value="Heartfelt & Warm">Heartfelt</option>
-                  <option value="Traditional & Sacred">Traditional</option>
-                  <option value="Joyful & Playful">Playful</option>
+                  <option value="Heartfelt">Heartfelt</option>
+                  <option value="Traditional">Traditional</option>
+				  <option value="Playful">Playful</option>
                 </select>
               </div>
             </div>
@@ -2866,22 +2866,26 @@
     let lastBlessingTime = 0;
 
 	const LOCAL_WISH_TEMPLATES = {
-      English: [
-        "Wishing Abhisek and Barsha a lifetime of laughter, quiet mornings, and boundless love. May every new chapter together shine brighter than the last!",
-        "May your bond always stay as warm and timeless as the Gopalpur shores. Sending endless love and happiness to Abhisek and Barsha"
-      ],
-      Odia: [
-        "ଅଭିଷେକ ଏବଂ ବର୍ଷାଙ୍କୁ ଅନେକ ଶୁଭେଚ୍ଛା ଓ ଆଶୀର୍ବାଦ। ମହାପ୍ରଭୁ ଜଗନ୍ନାଥ ଆପଣଙ୍କ ଦାମ୍ପତ୍ୟ ଜୀବନକୁ ସଦା ସୁଖ, ଶାନ୍ତି ଓ ଭଲପାଇବାରେ ଭରି ଦିଅନ୍ତୁ।",
-        "ଆପଣଙ୍କ ପବିତ୍ର ବନ୍ଧନ ସବୁଦିନ ଏମିତି ଅତୁଟ ଓ ଆନନ୍ଦମୟ ହୋଇ ରହୁ — Abhisek and Barsha ଙ୍କୁ ଅନେକ ଶୁଭକାମନା।"
-      ],
-      Hindi: [
-        "अभिषेक और वर्षा को जीवन भर की खुशियों, प्यार और साथ की ढेरों शुभकामनाएँ। ईश्वर आप दोनों का हर दिन मुस्कान और आशीर्वाद से भर दें।",
-        "आप दोनों का यह पवित्र बंधन हमेशा ऐसे ही प्रेम और विश्वास से महकता रहे। Abhisek and Barsha को हृदय से शुभकामनाएँ!"
-      ],
-      Hinglish: [
-        "Abhisek aur Barsha ko shaadi aur aage ke har safar ke liye dher saari badhai! Hamesha aise hi haste-muskurate aur saath khush raho.",
-        "May your bond grow stronger every single day with lots of love, masti, and togetherness. Big congratulations to both of you!"
-      ]
+      English: {
+        Heartfelt: "Wishing Abhisek and Barsha a lifetime of deep affection, quiet understanding, and endless warmth as you walk together.",
+        Traditional: "May sacred blessings and timeless grace surround Abhisek and Barsha today and always as you begin your married life.",
+        Playful: "Here is to Abhisek and Barsha for endless laughter, playful banter, and never taking life too seriously together!"
+      },
+      Hindi: {
+        Heartfelt: "अभिषेक और वर्षा को जीवन भर के सच्चे प्यार, साथ और खुशियों की ढेरों शुभकामनाएँ।",
+        Traditional: "ईश्वर और बड़ों के आशीर्वाद से अभिषेक और वर्षा का दांपत्य जीवन सदा मंगलमय और पवित्र बना रहे।",
+        Playful: "अभिषेक और वर्षा को ढेर सारी मस्ती, हँसी-मज़ाक और नोकझोंक भरी एक शानदार शादीशुदा ज़िंदगी की बधाई!"
+      },
+      Odia: {
+        Heartfelt: "ଅଭିଷେକ ଏବଂ ବର୍ଷାଙ୍କୁ ଆଜୀବନ ଭଲପାଇବା, ବୁଝାମଣା ଓ ଅନେକ ଖୁସିର ଶୁଭେଚ୍ଛା।",
+        Traditional: "ମହାପ୍ରଭୁ ଜଗନ୍ନାଥଙ୍କ ଅପାର କରୁଣା ଓ ଆଶୀର୍ବାଦରେ ଅଭିଷେକ ଓ ବର୍ଷାଙ୍କ ଦାମ୍ପତ୍ୟ ଜୀବନ ସଦା ମଙ୍ଗଳମୟ ହେଉ।",
+        Playful: "ଅଭିଷେକ ଓ ବର୍ଷାଙ୍କୁ ଅନେକ ହସ, ମଜା ଓ ଖୁସିଭରା ବୈବାହିକ ଜୀବନର ଅନେକ ଅଭିନନ୍ଦନ!"
+      },
+      Hinglish: {
+        Heartfelt: "Abhisek aur Barsha ko hamesha saath, pyaar aur sukoon bhare pal milte rahein, dil se bahut saari badhai.",
+        Traditional: "Bhagwan aur elders ke aashirwad se Abhisek aur Barsha ka rishta hamesha pavitra aur khushhaal rahe.",
+        Playful: "Abhisek aur Barsha ko dher saari masti, fun aur pyaari nok-jhok ke saath shaadi ki super happy shubhkamnayein!"
+      }
     };
 
     async function sparkBlessingWish() {
@@ -2890,7 +2894,7 @@
       const nameVal = (document.getElementById('bName')?.value || '').trim();
       const hintVal = (document.getElementById('wishHint')?.value || '').trim();
       const langVal = document.getElementById('wishLang')?.value || 'English';
-      const toneVal = document.getElementById('wishTone')?.value || 'Heartfelt & Warm';
+      const toneVal = document.getElementById('wishTone')?.value || 'Heartfelt';
 
       if (!btn || !msgBox) return;
       const originalHtml = btn.innerHTML;
@@ -2898,7 +2902,7 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sparking...</span>`;
 
       const composePrompt =
-        `Write ONE short wedding blessing (2 sentences max, plain text, no quotes, no emojis unless natural) for Abhisek & Barsha (#Abhisha) in ${langVal} with a ${toneVal} tone.` +
+        `Write ONE short wedding blessing (1-2 sentences, plain text, no quotes, no emojis unless natural) for Abhisek & Barsha (#Abhisha) in ${langVal} with a ${toneVal} tone.` +
         (nameVal ? ` Sender name: ${nameVal}.` : '') +
         (hintVal ? ` Context/note: ${hintVal}.` : '');
 
@@ -2917,11 +2921,11 @@
           return;
         }
       } catch (err) {
-        // Fall back smoothly to local templates
+        // Fall back smoothly to the matching language + tone quote
       }
 
-      const pool = LOCAL_WISH_TEMPLATES[langVal] || LOCAL_WISH_TEMPLATES.English;
-      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const langPool = LOCAL_WISH_TEMPLATES[langVal] || LOCAL_WISH_TEMPLATES.English;
+      const picked = langPool[toneVal] || langPool.Heartfelt;
       msgBox.value = hintVal ? `${picked} (${hintVal})` : picked;
       msgBox.focus();
       btn.disabled = false;
