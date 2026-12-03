@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhisek & Barsha — Our Forever Chapter (#Abhisha)</title>
+  <meta name="description" content="Celebrate the royal Odia wedding of Abhisek & Barsha (#Abhisha) — explore our ceremonies, photo albums, 4K Cinema Hub, and send your blessings.">
   
   <!-- App / PWA Meta Tags -->
   <link rel="manifest" href="manifest.json">
@@ -15,14 +16,14 @@
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   
   <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://www.youtube.com/iframe_api" defer></script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -260,6 +261,22 @@
         <button onclick="shareLink()" class="px-5 py-2 rounded-full bg-royal-velvet border border-royal-gold/40 text-royal-goldlight text-xs tracking-widest uppercase font-semibold hover:bg-royal-cardinal transition shadow-md flex items-center gap-2">
           <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
         </button>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-royal-velvet border border-royal-gold/40 text-royal-goldlight flex items-center justify-center hover:bg-royal-cardinal transition shadow-md">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-royal-deepmaroon/95 backdrop-blur-xl border-t border-royal-gold/25 px-6 py-4">
+      <div class="flex flex-col space-y-3 text-xs uppercase tracking-[0.2em] text-center">
+        <a href="#events" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">Chronicles</a>
+        <a href="#journey" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">The Path</a>
+        <a href="#culture" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">Traditions</a>
+        <a href="#gallery" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">Albums</a>
+        <a href="#cinema" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">Cinema Hub</a>
+        <a href="#anniversary" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white border-b border-royal-gold/10">Our Story</a>
+        <a href="#blessings" onclick="closeMobileMenu()" class="py-2 text-royal-goldlight font-bold hover:text-white">Wishes</a>
       </div>
     </div>
   </nav>
@@ -1602,7 +1619,7 @@
   </section>
 
   <!-- 8. GUEST UPLOAD MODAL -->
-  <div id="uploadModal" class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-2 sm:p-4 backdrop-blur-md">
+  <div id="uploadModal" onclick="if(event.target === this) closeUploadModal()" class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-2 sm:p-4 backdrop-blur-md">
     <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center relative border border-royal-gold/40 shadow-2xl">
       <button onclick="closeUploadModal()" class="absolute top-4 right-4 text-stone-400 hover:text-royal-cardinal transition-colors">
         <i class="fa-solid fa-xmark text-xl"></i>
@@ -1690,7 +1707,7 @@
   </div>
 
   <!-- Photo Fullscreen Lightbox Modal -->
-  <div id="photoModal" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4">
+  <div id="photoModal" onclick="if(event.target === this) closePhotoModal(true)" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4">
     <button onclick="closePhotoModal(true)" class="absolute top-6 right-6 text-white text-3xl hover:text-royal-gold z-50 transition-colors">
       <i class="fa-solid fa-xmark"></i>
     </button>
@@ -1709,10 +1726,18 @@
       <h5 id="modalTitle" class="mt-4 font-serif text-2xl font-bold text-royal-goldlight">Photo Preview</h5>
       <p id="modalQuote" class="mt-1 text-sm italic text-stone-300 max-w-xl mx-auto"></p>
     </div>
+	<div onclick="if(event.target === this) closePhotoModal(true)" class="max-w-4xl text-center relative z-40 w-full px-4">
+		<div id="photoZoomWrap" class="overflow-auto max-h-[75vh] rounded-2xl mx-auto flex items-center justify-center">
+			<img id="modalImg" onclick="togglePhotoZoom(event)" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Full view" class="max-h-[75vh] max-w-full mx-auto rounded-2xl shadow-2xl border border-royal-gold/30 transition-all duration-300 cursor-zoom-in">
+		</div>
+		<h5 id="modalTitle" class="mt-4 font-serif text-2xl font-bold text-royal-goldlight">Photo Preview</h5>
+		<p id="modalQuote" class="mt-1 text-sm italic text-stone-300 max-w-xl mx-auto"></p>
+		<p id="photoZoomHint" class="mt-2 text-[10px] uppercase tracking-widest text-royal-gold/70"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Tap photo to zoom</p>
+	</div>
   </div>
 
   <!-- Share / QR Modal -->
-  <div id="shareModal" class="fixed inset-0 z-[100] bg-black/80 hidden items-center justify-center p-4">
+  <div id="shareModal" onclick="if(event.target === this) closeShareModal()" class="fixed inset-0 z-[100] bg-black/80 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center relative border border-royal-gold/40">
       <button onclick="closeShareModal()" class="absolute top-4 right-4 text-stone-400 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
       <h4 class="font-cinzel text-xl font-bold text-royal-cardinal mb-2">Scan & Share</h4>
@@ -1831,30 +1856,30 @@
     }));
 
     function drawPetals() {
-      ctx.clearRect(0, 0, width, height);
-      petals.forEach(p => {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(180, 40, 55, 0.4)';
-        ctx.fillStyle = `rgba(180, 40, 55, ${p.opacity})`;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+      if (!document.hidden && !isModalOpen) {
+        ctx.clearRect(0, 0, width, height);
+        petals.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = `rgba(180, 40, 55, ${p.opacity})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
 
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.rotation += p.rotationSpeed;
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.rotation += p.rotationSpeed;
 
-        if (p.y > height) { p.y = -10; p.x = Math.random() * width; }
-        if (p.x > width) p.x = 0;
-        if (p.x < 0) p.x = width;
-      });
+          if (p.y > height) { p.y = -10; p.x = Math.random() * width; }
+          if (p.x > width) p.x = 0;
+          if (p.x < 0) p.x = width;
+        });
+      }
       requestAnimationFrame(drawPetals);
     }
-    drawPetals();
+    requestAnimationFrame(drawPetals);
 
     function switchGalleryTab(category) {
       const targetBtn = document.getElementById('btn-' + category);
