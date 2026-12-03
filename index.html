@@ -3070,23 +3070,72 @@
       return `I can help with <strong>ceremony dates & venues</strong>, <strong>Odia traditions</strong> (like Sala Bidha or Saptapadi), <strong>photo albums</strong>, or <strong>4K videos</strong>. Try tapping one of the quick buttons below!`;
     }
 
+    const CONCIERGE_API_URL = "https://script.google.com/macros/s/AKfycby-r_s-ciyz1YwVZeWtT_qEUNY4caV8uMz3mQfCFxXoDnvndvQ8grNOvy-_tWRW4EKF/exec";
+
+    function buildActionButton(action) {
+      if (!action || action === "none") return "";
+      if (action === "upload") {
+        return `<br><button onclick="toggleConcierge(); openUploadPopup();" class="mt-2 px-3 py-1 rounded-full bg-royal-gold text-royal-deepmaroon text-[10px] font-bold uppercase tracking-wider">Open Upload Portal →</button>`;
+      }
+      if (action.startsWith("album:")) {
+        const cat = action.split(":")[1];
+        const safeCat = cat.replace(/[^a-z]/g, "");
+        return `<br><button onclick="conciergeJump('gallery', '${safeCat}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open ${safeCat.toUpperCase()} Album →</button>`;
+      }
+      if (action.startsWith("video:")) {
+        const vidId = action.split(":")[1].replace(/[^a-zA-Z0-9_-]/g, "");
+        return `<br><button onclick="toggleConcierge(); launchCinema('Wedding Cinema', 'Playing your requested film.', '${vidId}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play 4K Video</button>`;
+      }
+      if (action.startsWith("section:")) {
+        const sec = action.split(":")[1].replace(/[^a-z]/g, "");
+        return `<br><button onclick="conciergeJump('${sec}')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">Go to Section →</button>`;
+      }
+      return "";
+    }
+
+    async function sendToConcierge(text) {
+      appendConciergeMsg(escapeHtml(text), true);
+
+      const box = document.getElementById('conciergeMessages');
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'mr-auto bg-white border border-royal-gold/30 text-stone-400 rounded-2xl rounded-tl-sm px-3 py-2 text-[11px] italic shadow-sm';
+      typingDiv.innerHTML = '<i class="fa-solid fa-sparkles fa-spin text-royal-gold mr-1"></i> Thinking...';
+      box.appendChild(typingDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch(CONCIERGE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        typingDiv.remove();
+
+        if (data && data.reply) {
+          const safeReply = escapeHtml(data.reply) + buildActionButton(data.action);
+          appendConciergeMsg(safeReply, false);
+        } else {
+          appendConciergeMsg(getConciergeReply(text), false);
+        }
+      } catch (err) {
+        typingDiv.remove();
+        // Automatic instant fallback if offline or API busy
+        appendConciergeMsg(getConciergeReply(text), false);
+      }
+    }
+
     function handleConciergeSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('conciergeInput');
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      appendConciergeMsg(escapeHtml(text), true);
-      setTimeout(() => {
-        appendConciergeMsg(getConciergeReply(text), false);
-      }, 220);
+      sendToConcierge(text);
     }
 
     function askConciergeQuick(question) {
-      appendConciergeMsg(escapeHtml(question), true);
-      setTimeout(() => {
-        appendConciergeMsg(getConciergeReply(question), false);
-      }, 200);
+      sendToConcierge(question);
     }
 	
   </script>
