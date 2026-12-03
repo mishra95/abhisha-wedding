@@ -2059,7 +2059,7 @@
     let currentVideoArray = [];
     let currentVideoIndex = 0;
 
-    let isOwner = localStorage.getItem('abhisha_owner') === 'true' || new URLSearchParams(window.location.search).get('admin') === 'true';
+    let isOwner = localStorage.getItem('abhisha_owner') === 'true';
     let ytPlayer = null;
     let currentVideoId = '';
     let trackerTimer = null;
@@ -2422,10 +2422,22 @@
       }
     }
 
-    function toggleOwnerMode() {
+    const CREATOR_PIN_HASH = "3226cf68b915687ad713699b1fa8eaa61abe506ff734c992a3b87ff5fa69ad41";
+
+    async function hashPin(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return [...new Uint8Array(hashBuffer)]
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    async function toggleOwnerMode() {
       if (!isOwner) {
         const pass = prompt("Enter Creator PIN to unlock native controls:", "");
-        if (pass === "1234") {
+        if (pass === null) return;
+        const enteredHash = await hashPin(pass);
+        if (enteredHash === CREATOR_PIN_HASH) {
           isOwner = true;
           localStorage.setItem('abhisha_owner', 'true');
           updateOwnerUI();
@@ -2434,7 +2446,7 @@
             launchCinema(document.getElementById('cinemaModalTitle').textContent, document.getElementById('cinemaModalDesc').textContent, currentVideoId);
           }
           alert("Creator Access Unlocked!");
-        } else if (pass !== null) {
+        } else {
           alert("Incorrect PIN.");
         }
       } else {
