@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhisek & Barsha — Our Forever Chapter (#Abhisha)</title>
   <meta name="description" content="Celebrate the royal Odia wedding of Abhisek & Barsha (#Abhisha) — explore our ceremonies, photo albums, 4K Cinema Hub, and send your blessings.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   
   <!-- App / PWA Meta Tags -->
   <link rel="manifest" href="manifest.json">
@@ -21,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   
   <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api" defer></script>
@@ -2679,7 +2680,7 @@
       const h = 800;
       const left = (screen.width - w) / 2;
       const top = (screen.height - h) / 2;
-      window.open(formUrl, 'SecureUploadPortal', `width=${w},height=${h},top=${top},left=${left},scrollbars=yes,resizable=yes,status=no,toolbar=no,menubar=no`);
+      window.open(formUrl, 'SecureUploadPortal', `width=${w},height=${h},top=${top},left=${left},scrollbars=yes,resizable=yes,status=no,toolbar=no,menubar=no,noopener,noreferrer`);
       closeUploadModal();
     }
     
