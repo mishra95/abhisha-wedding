@@ -1600,7 +1600,37 @@
         <form id="blessingForm" onsubmit="postBlessing(event)" class="space-y-4">
           <input type="text" id="bWebsite" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
           <input type="text" id="bName" maxlength="80" placeholder="Your Name & Family Title" required class="w-full px-5 py-3 rounded-xl border border-royal-gold/30 bg-white/90 text-sm focus:outline-none focus:border-royal-cardinal relative z-20">
-          <textarea id="bMsg" rows="3" maxlength="500" placeholder="Share your heartfelt blessing and prayer for the couple..." required class="w-full px-5 py-3 rounded-xl border border-royal-gold/30 bg-white/90 text-sm focus:outline-none focus:border-royal-cardinal relative z-20"></textarea>
+          
+		  <!-- AI BLESSING COMPOSER ("SPARK A WISH") -->
+          <div class="p-4 rounded-2xl bg-royal-cream/85 border border-royal-gold/35 space-y-3 relative z-20">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-widest font-bold text-royal-cardinal flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-royal-gold"></i> Spark a Wish (AI Helper)
+              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="wishLang" aria-label="Blessing Language" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/35 text-[11px] text-royal-charcoal focus:outline-none focus:border-royal-cardinal">
+                  <option value="English">English</option>
+                  <option value="Odia">Odia</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Hinglish">Hinglish</option>
+                </select>
+                <select id="wishTone" aria-label="Blessing Tone" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/35 text-[11px] text-royal-charcoal focus:outline-none focus:border-royal-cardinal">
+                  <option value="Heartfelt & Warm">Heartfelt</option>
+                  <option value="Traditional & Sacred">Traditional</option>
+                  <option value="Joyful & Playful">Playful</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="wishHint" maxlength="140" placeholder="Optional: e.g. childhood friend, wish joy & togetherness..." class="flex-1 px-3.5 py-2 rounded-xl border border-royal-gold/30 bg-white text-xs focus:outline-none focus:border-royal-cardinal">
+              <button type="button" id="sparkWishBtn" onclick="sparkBlessingWish()" class="px-4 py-2 rounded-xl bg-royal-gold text-royal-deepmaroon font-cinzel text-[11px] font-bold uppercase tracking-wider hover:bg-royal-goldlight transition shadow flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Spark a Wish</span>
+              </button>
+            </div>
+          </div>
+		  
+		  <textarea id="bMsg" rows="3" maxlength="500" placeholder="Share your heartfelt blessing and prayer for the couple..." required class="w-full px-5 py-3 rounded-xl border border-royal-gold/30 bg-white/90 text-sm focus:outline-none focus:border-royal-cardinal relative z-20"></textarea>
           <button type="submit" id="submitBlessingBtn" class="group w-full py-3.5 rounded-xl bg-royal-cardinal text-royal-goldlight font-semibold text-xs tracking-widest uppercase hover:bg-royal-deepmaroon transition shadow-lg flex items-center justify-center gap-2 relative z-20">
             <span>Bestow Blessing</span> <i class="fa-solid fa-feather group-hover:scale-110 transition-transform"></i>
           </button>
@@ -2834,6 +2864,69 @@
     }
 
     let lastBlessingTime = 0;
+
+	const LOCAL_WISH_TEMPLATES = {
+      English: [
+        "Wishing Abhisek and Barsha a lifetime of laughter, quiet mornings, and boundless love. May every new chapter together shine brighter than the last!",
+        "May your bond always stay as warm and timeless as the Gopalpur shores. Sending endless love and happiness to #Abhisha!"
+      ],
+      Odia: [
+        "ଅଭିଷେକ ଏବଂ ବର୍ଷାଙ୍କୁ ଅନେକ ଶୁଭେଚ୍ଛା ଓ ଆଶୀର୍ବାଦ। ମହାପ୍ରଭୁ ଜଗନ୍ନାଥ ଆପଣଙ୍କ ଦାମ୍ପତ୍ୟ ଜୀବନକୁ ସଦା ସୁଖ, ଶାନ୍ତି ଓ ଭଲପାଇବାରେ ଭରି ଦିଅନ୍ତୁ।",
+        "ଆପଣଙ୍କ ପବିତ୍ର ବନ୍ଧନ ସବୁଦିନ ଏମିତି ଅତୁଟ ଓ ଆନନ୍ଦମୟ ହୋଇ ରହୁ — #Abhisha ଙ୍କୁ ଅନେକ ଶୁଭକାମନା।"
+      ],
+      Hindi: [
+        "अभिषेक और वर्षा को जीवन भर की खुशियों, प्यार और साथ की ढेरों शुभकामनाएँ। ईश्वर आप दोनों का हर दिन मुस्कान और आशीर्वाद से भर दें।",
+        "आप दोनों का यह पवित्र बंधन हमेशा ऐसे ही प्रेम और विश्वास से महकता रहे। #Abhisha को हृदय से शुभकामनाएँ!"
+      ],
+      Hinglish: [
+        "Abhisek aur Barsha ko shaadi aur aage ke har safar ke liye dher saari badhai! Hamesha aise hi haste-muskurate aur saath khush raho #Abhisha.",
+        "May your bond grow stronger every single day with lots of love, masti, and togetherness. Big congratulations to both of you!"
+      ]
+    };
+
+    async function sparkBlessingWish() {
+      const btn = document.getElementById('sparkWishBtn');
+      const msgBox = document.getElementById('bMsg');
+      const nameVal = (document.getElementById('bName')?.value || '').trim();
+      const hintVal = (document.getElementById('wishHint')?.value || '').trim();
+      const langVal = document.getElementById('wishLang')?.value || 'English';
+      const toneVal = document.getElementById('wishTone')?.value || 'Heartfelt & Warm';
+
+      if (!btn || !msgBox) return;
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sparking...</span>`;
+
+      const composePrompt =
+        `Write ONE short wedding blessing (2 sentences max, plain text, no quotes, no emojis unless natural) for Abhisek & Barsha (#Abhisha) in ${langVal} with a ${toneVal} tone.` +
+        (nameVal ? ` Sender name: ${nameVal}.` : '') +
+        (hintVal ? ` Context/note: ${hintVal}.` : '');
+
+      try {
+        const res = await fetch(CONCIERGE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ message: composePrompt })
+        });
+        const data = await res.json();
+        if (data && data.reply && !data.reply.toLowerCase().includes("i can help with ceremony dates")) {
+          msgBox.value = String(data.reply).trim();
+          msgBox.focus();
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+          return;
+        }
+      } catch (err) {
+        // Fall back smoothly to local templates
+      }
+
+      const pool = LOCAL_WISH_TEMPLATES[langVal] || LOCAL_WISH_TEMPLATES.English;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      msgBox.value = hintVal ? `${picked} (${hintVal})` : picked;
+      msgBox.focus();
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    }
 
     function postBlessing(e) {
       e.preventDefault();
