@@ -1968,13 +1968,76 @@
       }
     });
 
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isHidden = menu.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-lg';
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        if (icon) icon.className = 'fa-solid fa-bars text-base';
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    let isPhotoZoomed = false;
+
+    function resetPhotoZoom() {
+      isPhotoZoomed = false;
+      const img = document.getElementById('modalImg');
+      if (img) {
+        img.style.transform = '';
+        img.style.transformOrigin = 'center center';
+        img.classList.remove('cursor-zoom-out');
+        img.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function togglePhotoZoom(e) {
+      if (e) e.stopPropagation();
+      const img = document.getElementById('modalImg');
+      if (!img) return;
+      isPhotoZoomed = !isPhotoZoomed;
+      if (isPhotoZoomed) {
+        img.style.transform = 'scale(1.85)';
+        img.style.transformOrigin = 'center center';
+        img.classList.remove('cursor-zoom-in');
+        img.classList.add('cursor-zoom-out');
+      } else {
+        resetPhotoZoom();
+      }
+    }
+
     function closeAllModals(goBack = true) {
+      const wasOpen = isModalOpen;
+
       const photoModal = document.getElementById('photoModal');
       if (photoModal && !photoModal.classList.contains('hidden')) {
+        resetPhotoZoom();
         photoModal.classList.add('hidden');
         photoModal.classList.remove('flex');
       }
-      
+
+      const shareModal = document.getElementById('shareModal');
+      if (shareModal && !shareModal.classList.contains('hidden')) {
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      }
+
+      const uploadModal = document.getElementById('uploadModal');
+      if (uploadModal && !uploadModal.classList.contains('hidden')) {
+        uploadModal.classList.add('hidden');
+        uploadModal.classList.remove('flex');
+      }
+
       const cinemaModal = document.getElementById('cinemaModal');
       if (cinemaModal && !cinemaModal.classList.contains('hidden')) {
         if (document.fullscreenElement) {
@@ -1990,7 +2053,7 @@
           ytPlayer = null;
         }
         const cf = document.getElementById('creatorFrame');
-        if (cf) cf.src = "";
+        if (cf) cf.src = "about:blank";
         cinemaModal.classList.add('hidden');
         cinemaModal.classList.remove('flex');
         clearInterval(trackerTimer);
@@ -1998,7 +2061,7 @@
       }
 
       removeModalState();
-      if (goBack) {
+      if (goBack && wasOpen) {
         history.back();
       }
     }
@@ -2042,6 +2105,7 @@
     }
 
     function updatePhotoModal() {
+      resetPhotoZoom();
       const item = currentPhotoArray[currentPhotoIndex];
       const src = item.getAttribute('data-src');
       const title = item.getAttribute('data-title');
@@ -2204,26 +2268,50 @@
 
     // --- SWIPE & KEYBOARD SUPPORT ---
     let touchstartX = 0;
+    let touchstartY = 0;
     let touchendX = 0;
+    let touchendY = 0;
+    let isMultiTouch = false;
 
     function handleSwipe() {
-      if (!isModalOpen) return;
-      const swipeThreshold = 50;
-      if (touchendX < touchstartX - swipeThreshold) {
+      if (!isModalOpen || isMultiTouch || isPhotoZoomed) return;
+      if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+
+      const deltaX = touchendX - touchstartX;
+      const deltaY = touchendY - touchstartY;
+      const swipeThreshold = 55;
+
+      // Only trigger if the swipe is clearly horizontal (not diagonal scrolling)
+      if (Math.abs(deltaX) < swipeThreshold || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+
+      if (deltaX < 0) {
         if (!document.getElementById('photoModal').classList.contains('hidden')) nextPhoto();
         else if (!document.getElementById('cinemaModal').classList.contains('hidden')) nextVideo();
-      }
-      if (touchendX > touchstartX + swipeThreshold) {
+      } else {
         if (!document.getElementById('photoModal').classList.contains('hidden')) prevPhoto();
         else if (!document.getElementById('cinemaModal').classList.contains('hidden')) prevVideo();
       }
     }
 
-    document.addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; });
-    document.addEventListener('touchend', e => { 
-      touchendX = e.changedTouches[0].screenX; 
-      handleSwipe(); 
-    });
+    document.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) {
+        isMultiTouch = true;
+        return;
+      }
+      isMultiTouch = false;
+      touchstartX = e.changedTouches[0].screenX;
+      touchstartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      if (isMultiTouch) {
+        if (e.touches.length === 0) isMultiTouch = false;
+        return;
+      }
+      touchendX = e.changedTouches[0].screenX;
+      touchendY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (!isModalOpen) return;
@@ -2515,19 +2603,19 @@
       document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(window.location.href)}`;
       document.getElementById('shareModal').classList.remove('hidden');
       document.getElementById('shareModal').classList.add('flex');
+      pushModalState();
     }
     function closeShareModal() {
-      document.getElementById('shareModal').classList.add('hidden');
-      document.getElementById('shareModal').classList.remove('flex');
+      closeAllModals(true);
     }
 
     function openUploadModal() {
       document.getElementById('uploadModal').classList.remove('hidden');
       document.getElementById('uploadModal').classList.add('flex');
+      pushModalState();
     }
     function closeUploadModal() {
-      document.getElementById('uploadModal').classList.add('hidden');
-      document.getElementById('uploadModal').classList.remove('flex');
+      closeAllModals(true);
     }
 
     function openUploadPopup() {
