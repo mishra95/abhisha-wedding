@@ -601,7 +601,8 @@
 	  <button id="btn-haldi" onclick="filterGallery('haldi')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Haldi</button>
       <button id="btn-mehendi" onclick="filterGallery('mehendi')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Mehendi</button>
       <button id="btn-wedding" onclick="filterGallery('wedding')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Wedding</button>
-      <button id="btn-reception" onclick="filterGallery('reception')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Reception</button>
+      <button id="btn-pala" onclick="filterGallery('pala')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Pala</button>
+	  <button id="btn-reception" onclick="filterGallery('reception')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Reception</button>
       <button id="btn-anniversary" onclick="filterGallery('anniversary')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">1st Anniversary</button>
     </div>
 
@@ -846,6 +847,38 @@
         </div>
       </div>
 
+	  <!-- ================= PALA ================= -->
+      <!-- Static Album Cover -->
+      <div class="gallery-item gallery-cover velvet-card rounded-2xl overflow-hidden group cursor-pointer" data-cat="pala" data-type="album" onclick="switchGalleryTab('pala')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/pala-1.JPG" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-royal-gold text-royal-deepmaroon flex items-center justify-center text-2xl shadow-2xl group-hover:scale-115 transition-transform">
+              <i class="fa-solid fa-images"></i>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-rose-900 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Pala 🎶</span>
+          <span class="absolute bottom-3 right-3 bg-black/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md"><i class="fa-solid fa-expand mr-1"></i> View Album</span>
+        </div>
+        <div class="p-5 text-center">
+          <h5 class="font-serif text-xl font-bold text-royal-cardinal mb-1">Pala Ceremony</h5>
+          <p class="text-[11px] text-stone-500 mb-3 font-semibold tracking-wide italic">"Devotional melodies and timeless Odia storytelling blessed by tradition."</p>
+        </div>
+      </div>
+      <!-- Individual Photos -->
+      <div class="gallery-item velvet-card rounded-2xl overflow-hidden group cursor-pointer" style="display: none;" data-cat="pala" data-type="photo" onclick="openPhotoModal('assets/pala-1.JPG', 'Sacred Melodies', 'Celebrating our union with traditional Odia Pala and divine blessings.')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/pala-1.JPG" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-rose-900 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Pala 🎶</span>
+        </div>
+      </div>
+      <div class="gallery-item velvet-card rounded-2xl overflow-hidden group cursor-pointer" style="display: none;" data-cat="pala" data-type="photo" onclick="openPhotoModal('assets/pala-2.JPG', 'Timeless Heritage', 'An evening of devotion, rhythm, and cherished family moments.')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/pala-2.JPG" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-rose-900 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Pala 🎶</span>
+        </div>
+      </div>
+
       <!-- ================= RECEPTION ================= -->
       <div class="gallery-item gallery-cover velvet-card rounded-2xl overflow-hidden group cursor-pointer" data-cat="reception" data-type="album" onclick="switchGalleryTab('reception')">
         <div class="h-64 overflow-hidden relative bg-stone-200">
@@ -940,6 +973,10 @@
       <div class="photo-data" data-cat="wedding" data-src="assets/wedding-1.jpg" data-title="The Grand Baraat" data-quote="Arriving in style to steal her heart away."></div>
       <div class="photo-data" data-cat="wedding" data-src="assets/wedding-2.jpg" data-title="Seven Promises" data-quote="Taking seven steps into an eternity of companionship."></div>
       <div class="photo-data" data-cat="wedding" data-src="assets/wedding-3.jpg" data-title="Divine Union" data-quote="Two hearts officially merging into one beautiful destiny."></div>
+
+	  <!-- Pala -->
+      <div class="photo-data" data-cat="pala" data-src="assets/pala-1.JPG" data-title="Sacred Melodies" data-quote="Celebrating our union with traditional Odia Pala and divine blessings."></div>
+      <div class="photo-data" data-cat="pala" data-src="assets/pala-2.JPG" data-title="Timeless Heritage" data-quote="An evening of devotion, rhythm, and cherished family moments."></div>
 
       <!-- Reception -->
       <div class="photo-data" data-cat="reception" data-src="assets/reception-1.jpg" data-title="A Magical Evening" data-quote="Surrounded by stars, warm smiles, and our favorite people."></div>
