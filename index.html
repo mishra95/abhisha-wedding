@@ -3032,7 +3032,7 @@
         ['pala', 'Pala'], ['reception', 'Reception'], ['anniversary', '1st Anniversary']
       ];
       for (const [key, label] of albumMap) {
-        if (q.includes(key) && (q.includes('photo') || q.includes('album') || q.includes('pic') || q.includes('open') || q.includes('show'))) {
+        if (q.includes(key) && (q.includes('photo') || q.includes('photu') || q.includes('album') || q.includes('pic') || q.includes('open') || q.includes('show') || q.includes('dikhao') || q.includes('dekha'))) {
           const cat = key === 'pre-wedding' ? 'prewedding' : key;
           return `Here is the <strong>${label}</strong> photo album! <br><button onclick="conciergeJump('gallery', '${cat}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open ${label} Album →</button>`;
         }
