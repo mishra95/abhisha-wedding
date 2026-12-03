@@ -597,7 +597,8 @@
       <button id="btn-engagement" onclick="filterGallery('engagement')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Engagement</button>
       <button id="btn-prewedding" onclick="filterGallery('prewedding')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Pre-Wedding</button>
       <button id="btn-ring" onclick="filterGallery('ring')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Ring Ceremony</button>
-      <button id="btn-haldi" onclick="filterGallery('haldi')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Haldi</button>
+      <button id="btn-bardhara" onclick="filterGallery('bardhara')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Bardhara</button>
+	  <button id="btn-haldi" onclick="filterGallery('haldi')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Haldi</button>
       <button id="btn-mehendi" onclick="filterGallery('mehendi')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Mehendi</button>
       <button id="btn-wedding" onclick="filterGallery('wedding')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Wedding</button>
       <button id="btn-reception" onclick="filterGallery('reception')" class="gallery-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-stone-700 border border-royal-gold/40">Reception</button>
@@ -712,6 +713,38 @@
         <div class="h-64 overflow-hidden relative bg-stone-200">
           <img src="assets/ringceremony-2.jpg" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
           <span class="absolute top-3 left-3 bg-purple-900 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Ring Ceremony 💍</span>
+        </div>
+      </div>
+
+	  <!-- ================= BARDHARA ================= -->
+      <!-- Static Album Cover -->
+      <div class="gallery-item gallery-cover velvet-card rounded-2xl overflow-hidden group cursor-pointer" data-cat="bardhara" data-type="album" onclick="switchGalleryTab('bardhara')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/bardhara-1.JPG" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-royal-gold text-royal-deepmaroon flex items-center justify-center text-2xl shadow-2xl group-hover:scale-115 transition-transform">
+              <i class="fa-solid fa-images"></i>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-orange-800 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Bardhara 🪔</span>
+          <span class="absolute bottom-3 right-3 bg-black/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md"><i class="fa-solid fa-expand mr-1"></i> View Album</span>
+        </div>
+        <div class="p-5 text-center">
+          <h5 class="font-serif text-xl font-bold text-royal-cardinal mb-1">Bardhara Ceremony</h5>
+          <p class="text-[11px] text-stone-500 mb-3 font-semibold tracking-wide italic">"Traditional blessings and warm rituals welcoming the auspicious days ahead."</p>
+        </div>
+      </div>
+      <!-- Individual Photos -->
+      <div class="gallery-item velvet-card rounded-2xl overflow-hidden group cursor-pointer" style="display: none;" data-cat="bardhara" data-type="photo" onclick="openPhotoModal('assets/bardhara-1.JPG', 'Sacred Blessings', 'Honoring timeless family traditions with love and gratitude.')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/bardhara-1.JPG" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-orange-800 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Bardhara 🪔</span>
+        </div>
+      </div>
+      <div class="gallery-item velvet-card rounded-2xl overflow-hidden group cursor-pointer" style="display: none;" data-cat="bardhara" data-type="photo" onclick="openPhotoModal('assets/bardhara-2.JPG', 'Auspicious Prelude', 'Wrapped in warmth, rituals, and the joy of togetherness.')">
+        <div class="h-64 overflow-hidden relative bg-stone-200">
+          <img src="assets/bardhara-2.JPG" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-orange-800 text-white text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full shadow-sm">Bardhara 🪔</span>
         </div>
       </div>
 
@@ -891,6 +924,10 @@
       <div class="photo-data" data-cat="ring" data-src="assets/ringceremony-1.jpg" data-title="The Golden Promise" data-quote="A perfect circle of trust, reflecting endless love."></div>
       <div class="photo-data" data-cat="ring" data-src="assets/ringceremony-2.jpg" data-title="Cheers to Us" data-quote="Toasting to love, laughter, and our happily ever after."></div>
 
+	  <!-- Bardhara -->
+      <div class="photo-data" data-cat="bardhara" data-src="assets/bardhara-1.JPG" data-title="Sacred Blessings" data-quote="Honoring timeless family traditions with love and gratitude."></div>
+      <div class="photo-data" data-cat="bardhara" data-src="assets/bardhara-2.JPG" data-title="Auspicious Prelude" data-quote="Wrapped in warmth, rituals, and the joy of togetherness."></div>
+
       <!-- Haldi -->
       <div class="photo-data" data-cat="haldi" data-src="assets/haldi-1.jpg" data-title="Golden Glow" data-quote="Basking in the golden moments before forever."></div>
       <div class="photo-data" data-cat="haldi" data-src="assets/haldi-2.jpg" data-title="Smiles & Sunshine" data-quote="Drenched in haldi, surrounded by laughter and endless joy."></div>
@@ -930,7 +967,7 @@
         <button onclick="openVault('https://drive.google.com/drive/folders/1VkuU7tAddWIY57awvMOmiNTO2abBawQs?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Bardhara</button>
         <button onclick="openVault('https://drive.google.com/drive/folders/1kPljzIYm5Xi3vgxW4_st7cxBk7psPes7?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Haldi</button>
         <button onclick="openVault('https://drive.google.com/drive/folders/1xjs7aE3fb6fSf4CHwT2sWUZF3kpy2XmL?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Mehendi</button>
-        <button onclick="openVault('https://drive.google.com/drive/folders/1mze05KvA6abneDeb5WDquVcLQGulL5ho?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Marriage</button>
+        <button onclick="openVault('https://drive.google.com/drive/folders/1mze05KvA6abneDeb5WDquVcLQGulL5ho?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Wedding</button>
         <button onclick="openVault('https://drive.google.com/drive/folders/1sKY1P6OJ-JAQkrK1YPLeqtQiLd6hSecy?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Pala</button>
         <button onclick="openVault('https://drive.google.com/drive/folders/1U67RbbZecvRUEKkNHLIMRogmwupRpg0K?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> Reception</button>
         <button onclick="openVault('https://drive.google.com/drive/folders/1ZUUtBCZpNpwBvOjGNalbDXy4L5J7zZJw?usp=sharing')" class="px-6 py-3 rounded-full border border-royal-gold/40 text-royal-cardinal text-[10px] sm:text-xs uppercase tracking-widest font-bold hover:bg-royal-gold hover:text-white transition shadow-sm bg-white"><i class="fa-solid fa-folder mr-1.5"></i> 1st Anniversary</button>
