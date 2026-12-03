@@ -1752,6 +1752,56 @@
     </div>
   </div>
 
+  <!-- ASK ABHISHA AI CONCIERGE WIDGET -->
+  <div class="fixed bottom-4 left-3 sm:bottom-6 sm:left-6 z-50">
+    <button id="conciergeToggleBtn" onclick="toggleConcierge()" aria-label="Open Ask Abhisha Concierge" class="group flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-full bg-royal-deepmaroon/95 backdrop-blur-xl text-royal-goldlight border border-royal-gold/50 shadow-2xl hover:bg-royal-cardinal transition-all duration-300">
+      <i class="fa-solid fa-sparkles text-royal-gold text-sm sm:text-base group-hover:scale-110 transition-transform"></i>
+      <span class="font-cinzel text-[10px] sm:text-xs font-bold uppercase tracking-widest">Ask Abhisha</span>
+    </button>
+
+    <!-- Chat Panel -->
+    <div id="conciergePanel" class="hidden fixed bottom-16 left-3 right-3 sm:right-auto sm:bottom-20 sm:left-6 sm:w-80 md:w-96 bg-royal-cream border border-royal-gold/50 rounded-3xl shadow-2xl overflow-hidden flex-col z-50">
+      <!-- Header -->
+      <div class="bg-royal-deepmaroon text-white px-5 py-3.5 flex items-center justify-between border-b border-royal-gold/30">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-royal-gold/20 border border-royal-gold/50 flex items-center justify-center text-royal-gold">
+            <i class="fa-solid fa-sparkles text-xs"></i>
+          </div>
+          <div>
+            <h4 class="font-cinzel text-xs font-bold tracking-wider text-royal-goldlight uppercase">Ask Abhisha</h4>
+            <p class="text-[10px] text-stone-300">Wedding Guide &bull; Instant Answers</p>
+          </div>
+        </div>
+        <button onclick="toggleConcierge()" aria-label="Close Concierge" class="text-stone-300 hover:text-royal-gold transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="conciergeMessages" class="p-4 space-y-3 max-h-72 overflow-y-auto custom-scrollbar text-xs bg-royal-cream">
+        <div class="bg-white border border-royal-gold/30 rounded-2xl rounded-tl-sm p-3 text-royal-charcoal shadow-sm leading-relaxed">
+          Namaskar! 🙏 I'm the <strong>#Abhisha</strong> guide. Ask me about our ceremonies, Odia traditions (like <em>Sala Bidha</em>), venues, or ask me to open any photo album or 4K video!
+        </div>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-4 py-2 bg-royal-ivory/70 border-t border-royal-gold/20 flex flex-wrap gap-1.5">
+        <button onclick="askConciergeQuick('What is Sala Bidha?')" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/30 text-[10px] font-semibold text-royal-cardinal hover:bg-royal-gold hover:text-white transition">Sala Bidha?</button>
+        <button onclick="askConciergeQuick('Open Haldi album')" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/30 text-[10px] font-semibold text-royal-cardinal hover:bg-royal-gold hover:text-white transition">Haldi Photos</button>
+        <button onclick="askConciergeQuick('Wedding venue')" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/30 text-[10px] font-semibold text-royal-cardinal hover:bg-royal-gold hover:text-white transition">Wedding Venue</button>
+        <button onclick="askConciergeQuick('Watch wedding teaser')" class="px-2.5 py-1 rounded-full bg-white border border-royal-gold/30 text-[10px] font-semibold text-royal-cardinal hover:bg-royal-gold hover:text-white transition">Wedding Teaser</button>
+      </div>
+
+      <!-- Input -->
+      <form onsubmit="handleConciergeSubmit(event)" class="p-3 bg-white border-t border-royal-gold/25 flex items-center gap-2">
+        <input id="conciergeInput" type="text" maxlength="120" placeholder="Ask about rituals, venues, albums..." class="flex-1 px-3.5 py-2 rounded-full border border-royal-gold/35 bg-royal-cream/60 text-xs focus:outline-none focus:border-royal-cardinal text-royal-charcoal">
+        <button type="submit" aria-label="Send question" class="w-8 h-8 rounded-full bg-royal-cardinal text-royal-goldlight flex items-center justify-center hover:bg-royal-deepmaroon transition shadow">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="py-16 bg-royal-deepmaroon text-white text-center text-xs tracking-wider border-t border-royal-gold/30 relative z-30">
     <p class="font-script text-5xl text-royal-gold mb-3">Abhisek & Barsha</p>
@@ -2909,6 +2959,135 @@
         if (el) spyObserver.observe(el);
       });
     })();
+	
+	// --- ASK ABHISHA CONCIERGE ---
+    function toggleConcierge() {
+      const panel = document.getElementById('conciergePanel');
+      if (!panel) return;
+      const isHidden = panel.classList.toggle('hidden');
+      panel.classList.toggle('flex', !isHidden);
+      if (!isHidden) {
+        const input = document.getElementById('conciergeInput');
+        if (input) setTimeout(() => input.focus(), 100);
+      }
+    }
+
+    function appendConciergeMsg(html, isUser = false) {
+      const box = document.getElementById('conciergeMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'ml-auto max-w-[85%] bg-royal-cardinal text-royal-goldlight rounded-2xl rounded-tr-sm p-3 shadow-sm leading-relaxed'
+        : 'mr-auto max-w-[90%] bg-white border border-royal-gold/30 text-royal-charcoal rounded-2xl rounded-tl-sm p-3 shadow-sm leading-relaxed';
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function conciergeJump(sectionId, albumCat = null) {
+      toggleConcierge();
+      if (albumCat) {
+        switchGalleryTab(albumCat);
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function getConciergeReply(query) {
+      const q = query.toLowerCase();
+
+      // Odia Traditions
+      if (q.includes('sala bidha')) {
+        return `<strong>Sala Bidha</strong> is a lighthearted Odia ritual where the brother-in-law's gentle tap symbolizes affectionate family bonds and sweet camaraderie. <br><button onclick="conciergeJump('culture')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View All Traditions →</button>`;
+      }
+      if (q.includes('hastaganthi')) {
+        return `<strong>Hastaganthi</strong> is the spiritual intertwining of Abhisek & Barsha's hands, draped in ceremonial cloth and blessed by Vedic hymns.`;
+      }
+      if (q.includes('saptapadi')) {
+        return `<strong>Saptapadi</strong> represents the seven sacred steps around the holy fire (Agni), each a lifelong vow of friendship and devotion.`;
+      }
+      if (q.includes('gruhaprabesa')) {
+        return `<strong>Gruhaprabesa</strong> marks the bride's auspicious first steps into her new home, gently overturning a rice pot to usher in prosperity.`;
+      }
+      if (q.includes('baran') || q.includes('aarti')) {
+        return `<strong>Baran & Aarti</strong> is the royal welcome for the groom, illuminated by the sacred Aarti flame at the threshold of a new life.`;
+      }
+
+      // Specific Videos / Teasers
+      if (q.includes('teaser') || q.includes('video') || q.includes('cinema') || q.includes('watch')) {
+        if (q.includes('wedding')) {
+          return `Launching the <strong>4K Wedding Teaser</strong> for you! <br><button onclick="toggleConcierge(); launchCinema('Teaser of Wedding', 'A tiny glimpse of the biggest day of our lives, wrapped in ocean breeze and love.', 'qY6Kui1D4qk')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play Wedding Teaser</button>`;
+        }
+        if (q.includes('pre') || q.includes('prewedding')) {
+          return `Our <strong>Pre-Wedding Official Film & Teaser</strong> are ready in 4K! <br><button onclick="conciergeJump('cinema'); filterCinema('prewedding');" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open Pre-Wedding Videos →</button>`;
+        }
+        return `Explore all our 4K teasers and ceremony films in the <strong>Cinema Hub</strong>. <br><button onclick="conciergeJump('cinema')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Go to Cinema Hub →</button>`;
+      }
+
+      // Photo Albums
+      const albumMap = [
+        ['haldi', 'Haldi'], ['mehendi', 'Mehendi'], ['prewedding', 'Pre-Wedding'], ['pre-wedding', 'Pre-Wedding'],
+        ['engagement', 'Engagement'], ['ring', 'Ring Ceremony'], ['bardhara', 'Bardhara'],
+        ['pala', 'Pala'], ['reception', 'Reception'], ['anniversary', '1st Anniversary']
+      ];
+      for (const [key, label] of albumMap) {
+        if (q.includes(key) && (q.includes('photo') || q.includes('album') || q.includes('pic') || q.includes('open') || q.includes('show'))) {
+          const cat = key === 'pre-wedding' ? 'prewedding' : key;
+          return `Here is the <strong>${label}</strong> photo album! <br><button onclick="conciergeJump('gallery', '${cat}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open ${label} Album →</button>`;
+        }
+      }
+
+      // Venues & Dates
+      if (q.includes('nirbandha') || q.includes('engagement')) {
+        return `<strong>Nirbandha Ceremony:</strong> Sun, 12 May 2024 at 10:00 AM &bull; <em>Bishnu Mandir, Shaheed Nagar</em>.`;
+      }
+      if (q.includes('ring')) {
+        return `<strong>Ring Ceremony:</strong> Wed, 18 Dec 2024 at 12:00 PM &bull; <em>Hotel 7 Saat, Infocity</em>.`;
+      }
+      if (q.includes('haldi') || q.includes('mehendi')) {
+        return `<strong>Haldi & Mehendi:</strong> Mon, 20 Jan 2025 at 10:00 AM &bull; <em>Home - Bidanasi, Katak</em>.`;
+      }
+      if (q.includes('reception')) {
+        return `<strong>Reception Ceremony:</strong> Wed, 29 Jan 2025 at 7:00 PM &bull; <em>JBS Garden, Tulsipur</em>.`;
+      }
+      if (q.includes('baraat') || q.includes('route') || q.includes('path')) {
+        return `The <strong>Baraat Road Journey</strong> went from <em>Mishra Bhawan (Bidanasi, Katak)</em> → <em>Hotel Aditya Inn (Buxipalli)</em> → <em>OTDC Panthanivas, Gopalpur</em>. <br><button onclick="conciergeJump('journey')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">View Route →</button>`;
+      }
+      if (q.includes('wedding') || q.includes('venue') || q.includes('where') || q.includes('when') || q.includes('date')) {
+        return `<strong>Abhisek & Barsha's Wedding:</strong> Wed, 22 Jan 2025 at <em>OTDC Panthanivas, Gopalpur, Odisha</em>. <br><button onclick="conciergeJump('events')" class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider text-royal-cardinal underline">See All Ceremonies →</button>`;
+      }
+
+      // Wishes & Uploads
+      if (q.includes('wish') || q.includes('bless') || q.includes('prayer')) {
+        return `We'd love to preserve your blessings forever on our <strong>Wishes Wall</strong>! <br><button onclick="conciergeJump('blessings')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Send a Blessing →</button>`;
+      }
+      if (q.includes('upload') || q.includes('share') || q.includes('contribute')) {
+        return `Have candid photos or videos from the celebrations? <br><button onclick="toggleConcierge(); openUploadPopup();" class="mt-2 px-3 py-1 rounded-full bg-royal-gold text-royal-deepmaroon text-[10px] font-bold uppercase tracking-wider">Open Upload Portal →</button>`;
+      }
+
+      // Fallback
+      return `I can help with <strong>ceremony dates & venues</strong>, <strong>Odia traditions</strong> (like Sala Bidha or Saptapadi), <strong>photo albums</strong>, or <strong>4K videos</strong>. Try tapping one of the quick buttons below!`;
+    }
+
+    function handleConciergeSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('conciergeInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendConciergeMsg(escapeHtml(text), true);
+      setTimeout(() => {
+        appendConciergeMsg(getConciergeReply(text), false);
+      }, 220);
+    }
+
+    function askConciergeQuick(question) {
+      appendConciergeMsg(escapeHtml(question), true);
+      setTimeout(() => {
+        appendConciergeMsg(getConciergeReply(question), false);
+      }, 200);
+    }
 	
   </script>
 </body>
