@@ -3086,8 +3086,9 @@
         if (!cat) return "";
         return `<br><button onclick="conciergeJump('gallery', '${cat}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">Open ${cat.toUpperCase()} Album →</button>`;
       }
-      if (action.startsWith("video:")) {
-        const vidId = action.split(":")[1].trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (cleanAction.startsWith("video:")) {
+        const rawParts = String(action).split(":");
+        const vidId = (rawParts[1] || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
         if (!vidId) return "";
         return `<br><button onclick="toggleConcierge(); launchCinema('Wedding Cinema', 'Playing your requested film.', '${vidId}')" class="mt-2 px-3 py-1 rounded-full bg-royal-cardinal text-royal-goldlight text-[10px] font-bold uppercase tracking-wider">▶ Play 4K Video</button>`;
       }
